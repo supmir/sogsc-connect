@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOGSC Connect — Download</title>
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy:  #0B1A2E;
+      --gold:  #C9A227;
+      --gold2: #E8C547;
+    }
+
+    html, body {
+      min-height: 100vh;
+      font-family: -apple-system, 'Helvetica Neue', Arial, sans-serif;
+      background: var(--navy);
+      color: #fff;
+    }
+
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 24px 32px;
+    }
+
+    .top-stripe {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold2), var(--gold), transparent);
+    }
+
+    .app-icon {
+      width: 96px; height: 96px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, #173055, #0C1E38);
+      border: 1.5px solid rgba(201,162,39,0.4);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 36px; font-weight: 800; color: var(--gold);
+      letter-spacing: -1px;
+      margin-bottom: 24px;
+    }
+
+    .app-name {
+      font-size: 32px; font-weight: 800;
+      letter-spacing: -0.5px; margin-bottom: 4px;
+    }
+
+    .app-sub {
+      font-size: 13px; font-weight: 400;
+      letter-spacing: 3px; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 8px;
+    }
+
+    .event-label {
+      font-size: 13px; color: rgba(255,255,255,0.4);
+      letter-spacing: 0.3px; margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .redirect-notice {
+      display: none;
+      font-size: 14px; color: var(--gold);
+      background: rgba(201,162,39,0.1);
+      border: 1px solid rgba(201,162,39,0.25);
+      border-radius: 8px; padding: 10px 20px;
+      margin-bottom: 28px; text-align: center;
+    }
+
+    .stores {
+      display: flex; flex-direction: column;
+      gap: 12px; width: 100%; max-width: 320px;
+      margin-bottom: 40px;
+    }
+
+    .store-btn {
+      display: flex; align-items: center; justify-content: center;
+      gap: 12px; padding: 14px 24px;
+      border-radius: 14px; text-decoration: none;
+      transition: opacity 0.15s;
+    }
+    .store-btn:active { opacity: 0.8; }
+    .store-btn.apple { background: #fff; color: #000; }
+    .store-btn.google {
+      background: #1A1A1A;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: #fff;
+    }
+
+    .store-icon { font-size: 24px; line-height: 1; }
+    .store-text { display: flex; flex-direction: column; }
+    .store-text-sub { font-size: 10px; opacity: 0.6; }
+    .store-text-main { font-size: 17px; font-weight: 600; margin-top: 1px; }
+
+    .features {
+      display: flex; gap: 10px;
+      flex-wrap: wrap; justify-content: center;
+      margin-bottom: 48px;
+    }
+    .feature {
+      font-size: 12px; color: rgba(255,255,255,0.5);
+      border: 1px solid rgba(201,162,39,0.2);
+      border-radius: 100px; padding: 6px 14px;
+    }
+
+    .divider {
+      width: 40px; height: 1px;
+      background: rgba(255,255,255,0.1);
+      margin-bottom: 24px;
+    }
+
+    footer {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 10px;
+    }
+    .powered { font-size: 11px; color: rgba(255,255,255,0.25); }
+    .powered span { color: rgba(255,255,255,0.45); font-weight: 500; }
+
+    .legal-links { display: flex; gap: 20px; }
+    .legal-links a {
+      font-size: 11px; color: rgba(255,255,255,0.25);
+      text-decoration: none;
+    }
+    .legal-links a:hover { color: rgba(255,255,255,0.5); }
+    .event-site { font-size: 11px; color: rgba(201,162,39,0.45); }
+  </style>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      var ua = navigator.userAgent;
+      var isIOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
+      var isAndroid = /Android/.test(ua);
+      var notice = document.getElementById('redirect-notice');
+
+      if (isIOS) {
+        notice.textContent = 'Opening the App Store…';
+        notice.style.display = 'block';
+        setTimeout(function () {
+          window.location.href = 'https://apps.apple.com/my/app/sogsc-connect/id6768549009';
+        }, 1500);
+      } else if (isAndroid) {
+        notice.textContent = 'Opening Google Play…';
+        notice.style.display = 'block';
+        setTimeout(function () {
+          window.location.href = 'https://play.google.com/store/apps/details?id=com.stratagile.sogscconnect';
+        }, 1500);
+      }
+    });
+  </script>
+</head>
+<body>
+  <div class="top-stripe"></div>
+
+  <div class="app-icon">SC</div>
+  <div class="app-name">SOGSC Connect</div>
+  <div class="app-sub">Official App</div>
+  <div class="event-label">OGSE Sabah 2026 &nbsp;&middot;&nbsp; 4&ndash;6 June 2026 &nbsp;&middot;&nbsp; SICC, Kota Kinabalu</div>
+
+  <div class="redirect-notice" id="redirect-notice"></div>
+
+  <div class="stores">
+    <a class="store-btn apple" href="https://apps.apple.com/my/app/sogsc-connect/id6768549009">
+      <span class="store-icon"></span>
+      <div class="store-text">
+        <span class="store-text-sub">Download on the</span>
+        <span class="store-text-main">App Store</span>
+      </div>
+    </a>
+    <a class="store-btn google" href="https://play.google.com/store/apps/details?id=com.stratagile.sogscconnect">
+      <span class="store-icon">&#9654;</span>
+      <div class="store-text">
+        <span class="store-text-sub">Get it on</span>
+        <span class="store-text-main">Google Play</span>
+      </div>
+    </a>
+  </div>
+
+  <div class="features">
+    <span class="feature">Conference Schedule</span>
+    <span class="feature">Networking &amp; Chat</span>
+    <span class="feature">Exhibitor QR Connect</span>
+  </div>
+
+  <div class="divider"></div>
+
+  <footer>
+    <div class="powered">Powered by <span>StratAgile Borneo</span></div>
+    <div class="legal-links">
+      <a href="https://supmir.github.io/sogsc-connect-legal/privacy-policy.html">Privacy Policy</a>
+      <a href="https://supmir.github.io/sogsc-connect-legal/delete-account.html">Delete Account</a>
+    </div>
+    <div class="event-site">ogsesabah.com</div>
+  </footer>
+</body>
+</html>
